@@ -1,0 +1,20 @@
+{
+  "files": {
+    "main.css": "/static/css/main.56895dbe.css",
+    "main.js": "/static/js/main.512c6300.js",
+    "static/js/453.7bba197b.chunk.js": "/static/js/453.7bba197b.chunk.js",
+    "static/media/Alexandria-Bold.ttf": "/static/media/Alexandria-Bold.d043f155a17f0bd1dd25.ttf",
+    "static/media/Alexandria-Black.ttf": "/static/media/Alexandria-Black.b050c3754acb1a57e5e2.ttf",
+    "static/media/Alexandria-Light.ttf": "/static/media/Alexandria-Light.0b0275d53b2c61d4cc42.ttf",
+    "static/media/Alexandria-Regular.ttf": "/static/media/Alexandria-Regular.75f2434a3ca4a420cd50.ttf",
+    "static/media/logo.svg": "/static/media/logo.6ce24c58023cc2f8fd88fe9d219db6c6.svg",
+    "index.html": "/index.html",
+    "main.56895dbe.css.map": "/static/css/main.56895dbe.css.map",
+    "main.512c6300.js.map": "/static/js/main.512c6300.js.map",
+    "453.7bba197b.chunk.js.map": "/static/js/453.7bba197b.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.56895dbe.css",
+    "static/js/main.512c6300.js"
+  ]
+}
