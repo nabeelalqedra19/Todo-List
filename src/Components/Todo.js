@@ -21,14 +21,12 @@ import { TodosContext } from "../contexts/todosContext";
 import { useState } from "react";
 import { TextField } from "@mui/material";
 
-export default function Todo({ todo }) {
-  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
-  const [showUpdateDialog, setShowUpdateDialog] = useState(false);
-  const [updatedTodo, setUpdatedTodo] = useState({
-    tittle: todo.tittle,
-    details: todo.details,
-  });
+export default function Todo({ todo, showDelete, showUpdate }) {
   const { todos, setTodos } = useContext(TodosContext);
+  // const [updatedTodo, setUpdatedTodo] = useState({
+  //   tittle: updatedTodo.tittle,
+  //   details: updatedTodo.details,
+  // });
 
   // EVENT HANDELERS
   function handleCheckClick() {
@@ -43,121 +41,17 @@ export default function Todo({ todo }) {
   }
 
   function handleDeleteClick() {
-    setShowDeleteDialog(true);
+    showDelete(todo);
   }
 
   function handleUpdateClick() {
-    setShowUpdateDialog(true);
-  }
-
-  function handleDeleteDialogClose() {
-    setShowDeleteDialog(false);
-  }
-  function handleUpdateDialogClose() {
-    setShowUpdateDialog(false);
-  }
-
-  function handleDeleteConfirm() {
-    const updatedTodos = todos.filter((t) => {
-      return t.id != todo.id;
-    });
-
-    setTodos(updatedTodos);
-    localStorage.setItem("todos", JSON.stringify(updatedTodos));
-  }
-  function handleUpdateConfirm() {
-    const updatedTodos = todos.map((t) => {
-      if (t.id == todo.id) {
-        return {
-          ...t,
-          tittle: updatedTodo.tittle,
-          details: updatedTodo.details,
-        };
-      } else {
-        return t;
-      }
-    });
-
-    setTodos(updatedTodos);
-    localStorage.setItem("todos", JSON.stringify(updatedTodos));
-
-    setShowUpdateDialog(false);
+    showUpdate(todo);
   }
 
   // EVENT HANDELERS
 
   return (
     <>
-      {/* DELETE DIALOG */}
-      <Dialog
-        style={{ direction: "rtl" }}
-        open={showDeleteDialog}
-        onClose={handleDeleteDialogClose}
-        aria-labelledby="alert-dialog-title"
-        aria-describedby="alert-dialog-description"
-      >
-        <DialogTitle id="alert-dialog-title">
-          هل انت متاكد من رغبتك في حذف المهمة ؟
-        </DialogTitle>
-        <DialogContent>
-          <DialogContentText id="alert-dialog-description">
-            لا يمكنك التراجع عن الحذف بعد اتمامه .
-          </DialogContentText>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={handleDeleteDialogClose}>اغلاق</Button>
-          <Button onClick={handleDeleteConfirm} autoFocus>
-            نعم قم بالحذف
-          </Button>
-        </DialogActions>
-      </Dialog>
-      {/* DELETE DIALOG */}
-      {/* UPDATE DIALOG */}
-      <Dialog
-        style={{ direction: "rtl" }}
-        open={showUpdateDialog}
-        onClose={handleUpdateDialogClose}
-        aria-labelledby="alert-dialog-title"
-        aria-describedby="alert-dialog-description"
-      >
-        <DialogTitle id="alert-dialog-title">تعديل المهمة</DialogTitle>
-        <DialogContent>
-          <TextField
-            autoFocus
-            margin="dense"
-            id="name"
-            label="عنوان المهمة"
-            type="email"
-            fullWidth
-            variant="standard"
-            value={updatedTodo.tittle}
-            onChange={(e) => {
-              setUpdatedTodo({ ...updatedTodo, tittle: e.target.value });
-            }}
-          />
-
-          <TextField
-            autoFocus
-            margin="dense"
-            id="name"
-            label="التفاصيل"
-            type="email"
-            fullWidth
-            variant="standard"
-            value={updatedTodo.details}
-            onChange={(e) => {
-              setUpdatedTodo({ ...updatedTodo, details: e.target.value });
-            }}
-          />
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={handleUpdateDialogClose}>اغلاق</Button>
-          <Button onClick={handleUpdateConfirm} autoFocus>
-            تأكيد
-          </Button>
-        </DialogActions>
-      </Dialog>
-      {/* UPDATE DIALOG */}
       <Card
         className="todoCard"
         sx={{
